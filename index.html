@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Le Château de Dracula</title>
+    <link rel="stylesheet" href="styleV22.css">
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="intro-content">
+            <h1 class="main-title">Le Château de Dracula</h1>
+            <p class="intro-text">"La route serpente comme un serpent rampant vers un destin inexorable... Nous sommes en Transylvanie."</p>
+            <button class="choice-btn" onclick="showCharacterSelect()">Entrer dans le Domaine</button>
+        </div>
+    </div>
+
+    <div id="start-screen" style="display: none;">
+        <h1 class="main-title">Choisissez votre destin</h1>
+        <div class="char-container">
+            <div class="card" onclick="showBriefing('dracula')">
+                <div class="portrait" style="background-image: url('img/crypte.jpg');"></div>
+                <h3>Comte Dracula</h3>
+            </div>
+            <div class="card" onclick="showBriefing('jonathan')">
+                <div class="portrait" style="background-image: url('img/jonathan.jpg');"></div>
+                <h3>Jonathan Harker</h3>
+            </div>
+        </div>
+    </div>
+
+    <div id="briefing-screen" style="display: none;">
+        <div class="briefing-content">
+            <div id="briefing-image"></div>
+            <div class="briefing-info">
+                <h2 id="briefing-name"></h2>
+                <p id="briefing-desc"></p>
+                <div class="briefing-inventory">
+                    <strong>Matériel de départ :</strong>
+                    <ul id="briefing-items"></ul>
+                </div>
+                <button class="choice-btn" id="start-game-btn">Incarner ce personnage</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-ui" style="display: none;">
+        <div id="scene-background"></div>
+        <div id="ui-container">
+            <div class="sidebar">
+                <h2 id="char-name"></h2>
+                <div class="inventory-section">
+                    <h3>Inventaire</h3>
+                    <ul id="inventory-list"></ul>
+                </div>
+            </div>
+            <div class="story-panel">
+                <h1 id="location-title"></h1>
+                <p id="location-desc" class="story-text"></p>
+                <div id="choices-container" class="choices-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="gameData.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
